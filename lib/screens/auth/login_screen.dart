@@ -16,6 +16,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
   bool _submitting = false;
+  bool _showPassword = false;
   String? _emailError;
   String? _generalError;
 
@@ -82,8 +83,15 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
               const SizedBox(height: 12),
               TextField(
                 controller: _passwordController,
-                obscureText: true,
-                decoration: const InputDecoration(labelText: 'Password'),
+                obscureText: !_showPassword,
+                decoration: InputDecoration(
+                  labelText: 'Password',
+                  suffixIcon: IconButton(
+                    icon: Icon(_showPassword ? Icons.visibility_off : Icons.visibility),
+                    tooltip: _showPassword ? 'Hide password' : 'Show password',
+                    onPressed: () => setState(() => _showPassword = !_showPassword),
+                  ),
+                ),
                 onSubmitted: (_) => _submit(),
               ),
               if (_generalError != null) ...[
